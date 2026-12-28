@@ -25,7 +25,7 @@ final class Auth
         if ($user === null || $user['account_status'] !== 'active') {
             return 401;
         }
-        // PROPOSED: requesters must also have a verified email.
+        // Requesters must also have a verified email.
         if ($user['role_name'] === 'requester' && $user['email_verified_at'] === null) {
             return 403;
         }

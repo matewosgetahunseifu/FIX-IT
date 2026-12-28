@@ -57,3 +57,17 @@ Next: password reset, PHPMailer with Mailpit, first admin script.
 IMPLEMENTED: password reset and first administrator script. UNTESTED on XAMPP.
 PROPOSED: 1-hour reset links; script location app/core/.
 Open: end other sessions after a password reset; link to reset page on Login; PHPMailer.
+# Progress
+
+| Part | State |
+|---|---|
+| Database | Done; not yet tested on XAMPP |
+| PHP foundation | Done; not yet tested on XAMPP |
+| Registration, login, email verification, password reset | In progress; not yet tested on XAMPP |
+| Requester, administrator and technician pages | Not started |
+
+## To do
+- Sign out other sessions after a password reset.
+- Add a "Forgot password" link on the login page.
+- Send real email with PHPMailer and Mailpit.
+- Decide where the About and Contact page content should live.
