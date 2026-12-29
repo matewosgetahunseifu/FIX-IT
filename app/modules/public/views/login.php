@@ -77,6 +77,10 @@
                         Login
                     </button>
                 </form>
+
+                <p style="margin-top:20px;">
+                    <a href="index.php/password/forgot">Forgot your password?</a>
+                </p>
             <?php endif; ?>
 
             <p style="margin-top:20px;">

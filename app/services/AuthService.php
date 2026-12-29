@@ -52,6 +52,7 @@ final class AuthService
         }
         session_regenerate_id(true);
         $_SESSION['user_id'] = (int) $user['user_id'];
+        $_SESSION['password_mark'] = hash('sha256', $user['password_hash']);
         unset($_SESSION['csrf']);
         User::touchLogin((int) $user['user_id']);
         return true;

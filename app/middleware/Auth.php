@@ -11,12 +11,18 @@ final class Auth
             return null;
         }
         $stmt = Database::connection()->prepare(
-            'SELECT u.user_id, u.first_name, u.last_name, u.account_status, u.email_verified_at, r.role_name
+            'SELECT u.user_id, u.first_name, u.last_name, u.account_status, u.email_verified_at, u.password_hash, r.role_name
                FROM users u JOIN roles r ON r.role_id = u.role_id
               WHERE u.user_id = ?'
         );
         $stmt->execute([$id]);
-        return $stmt->fetch() ?: null;
+        $user = $stmt->fetch();
+        // A changed password ends every session that was opened with the old one.
+        if (!$user || ($_SESSION['password_mark'] ?? '') !== hash('sha256', $user['password_hash'])) {
+            return null;
+        }
+        unset($user['password_hash']);
+        return $user;
     }
 
     /** 200 = allowed, 401 = must log in, 403 = not permitted. */
